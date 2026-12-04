@@ -33,6 +33,7 @@ const navItems = [
   { label: "避让搬迁", path: "/relocate_record" },
   { label: "地质调查", path: "/geology_survey" },
   { label: "专家评审", path: "/expert_review" },
+  { label: "评审用途凭据", path: "/purpose_credential" },
   { label: "工程治理", path: "/engineering_treat" },
   { label: "资金拨付", path: "/fund_allocate" },
   { label: "无人机巡查", path: "/drone_survey" },

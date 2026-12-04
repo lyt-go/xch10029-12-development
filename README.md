@@ -11,7 +11,7 @@
 .
 ├── frontend/                 Vue 3 + Vite + TypeScript 前端
 │   ├── src/views/WorkbenchView.vue|tsx  全部模块共享工作台
-│   ├── src/data/modules.ts              18个业务模块配置
+│   ├── src/data/modules.ts              19个业务模块配置
 │   ├── src/api/              统一请求封装
 │   └── vite.config.ts        dev server 配置（open: false）
 ├── backend/                  FastAPI（Python） 后端
@@ -61,9 +61,10 @@ npm run dev
 | 预警发布 | `early_warning` | 预警信息 | 预警编号、隐患点、预警等级 |
 | 避让搬迁 | `relocate_record` | 搬迁档案 | 隐患点、受威胁户数、受威胁人数 |
 | 地质调查 | `geology_survey` | 调查报告 | 调查区域、地层岩性、构造特征 |
-| 专家评审 | `expert_review` | 评审意见 | 评审项目、评审专家、评审意见 |
+| 专家评审 | `expert_review` | 评审意见 | 评审编号、评审项目、资金申请、设施用途 |
+| 评审用途凭据 | `purpose_credential` | 用途凭据 | 凭据编号、资金申请、设施用途、核准额度 |
 | 工程治理 | `engineering_treat` | 治理工程 | 关联隐患点、工程类型、承建单位 |
-| 资金拨付 | `fund_allocate` | 资金台账 | 项目名称、资金来源、申请金额 |
+| 资金拨付 | `fund_allocate` | 资金台账 | 资金申请编号、设施用途、资金来源、申请金额 |
 | 无人机巡查 | `drone_survey` | 航拍任务 | 任务区域、飞行路线、拍摄分辨率 |
 | 卫星InSAR | `satellite_insar` | 形变分析 | 分析区域、数据源、形变速率 |
 | 科普宣传 | `public_education` | 宣传活动 | 活动主题、宣传形式、受众群体 |

@@ -192,6 +192,20 @@ def treat_to_fund() -> dict[str, Any]:
     return {"total": len(chains), "chains": chains}
 
 
+@router.get("/cross/fund-quota-audit")
+def fund_quota_audit(source: str = Query(..., alias="资金来源")) -> dict[str, Any]:
+    """财务审款接口：核对专项当期额度占用。
+
+    对照本期能办的支付、无资格的退回用途与各申请的责任原因；
+    受理未核销、已使用、已退回分别列示，说明额度如何实际使用。
+    """
+    service = require_service("fund_allocate")
+    audit = getattr(service, "quota_audit", None)
+    if audit is None:
+        raise HTTPException(status_code=404, detail="资金模块未启用额度核对")
+    return audit(source)
+
+
 @router.get("/cross/warning-drill-education")
 def warning_to_drill_to_education() -> dict[str, Any]:
     """预警 → 疏散演练 → 科普宣传的主动防御链路。"""
@@ -292,4 +306,4 @@ def create_entry(module: str, payload: EntryPayload) -> ActionResult:
 def run_action(module: str, entry_id: int, payload: ActionPayload) -> ActionResult:
     service = require_service(module)
     entry, message = service.run_action(entry_id, payload.action.strip())
-    return ActionResult(ok is not None, message=message, entry=entry)
+    return ActionResult(ok=entry is not None, message=message, entry=entry)
